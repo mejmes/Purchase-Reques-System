@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NRCP &middot; Purchase Request System (Appendix 60)</title>
+
+<!-- Installable app: name, icons and colors for the app window -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f2439">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+
+<!-- Fonts: a document serif for the form/paper, a plain sans for UI chrome -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- QR code generator -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<!-- Charting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<!-- Excel export -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<!-- PDF copies of each PR for the Drive backup folder -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<!-- ?v= is a version tag: change it whenever style.css or script.js changes,
+     so browsers load the new file instead of a stale cached copy. -->
+<link rel="stylesheet" href="style.css?v=2026-12-14b">
+
+</head>
+<body>
+
+
+<!-- ============= TOP BAR / NAV ============= -->
+<div class="topbar no-print">
+  <div class="brand">
+    <div class="seal">NRCP</div>
+    <div class="brand-text">
+      <div class="title">e-Purchase Request System</div>
+      <div class="sub">NATIONAL RESEARCH COUNCIL OF THE PHILIPPINES &middot; Appendix 60</div>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" data-view="formView" onclick="App.switchTab('formView', this)">PR Form</button>
+    <span class="tab-group">
+      <button class="tab-btn" data-view="catalogView" onclick="App.switchTab('catalogView', this)">ICT Catalog</button>
+      <button class="tab-newtab-btn" title="Open ICT Catalog in a new tab" onclick="App.openViewInNewTab('catalogView')">&#8663;</button>
+    </span>
+    <span class="tab-group">
+      <button class="tab-btn" data-view="dashboardView" onclick="App.switchTab('dashboardView', this)">PR Dashboard</button>
+      <button class="tab-newtab-btn" title="Open PR Dashboard in a new tab" onclick="App.openViewInNewTab('dashboardView')">&#8663;</button>
+    </span>
+    <span class="tab-group">
+      <button class="tab-btn" data-view="reportsView" onclick="App.switchTab('reportsView', this)">Reports &amp; Analytics</button>
+      <button class="tab-newtab-btn" title="Open Reports &amp; Analytics in a new tab" onclick="App.openViewInNewTab('reportsView')">&#8663;</button>
+    </span>
+  </div>
+</div>
+
+<!-- ============= FORM VIEW ============= -->
+<div id="formView" class="view active">
+
+  <div class="banner" id="formBanner"></div>
+
+  <div class="form-split">
+  <div class="form-pane">
+  <div class="panel">
+    <div class="panel-head">
+      <h2 class="serif">Purchase Request</h2>
+      <span class="hint">Appendix 60 &middot; fields marked with * are required</span>
+    </div>
+    <div class="panel-body">
+
+      <div class="grid grid-2">
+        <div class="field">
+          <label>Entity Name</label>
+          <input type="text" id="f_entity" value="NATIONAL RESEARCH COUNCIL OF THE PHILIPPINES">
+        </div>
+        <div class="field">
+          <label>Fund Cluster</label>
+          <select id="f_fundCluster" onchange="App.handleFundClusterChange()"></select>
+        </div>
+      </div>
+
+      <div class="grid grid-4">
+        <div class="field">
+          <label>Office / Section *</label>
+          <select id="f_office" onchange="App.handleOfficeChange()"></select>
+          <input type="text" id="f_officeOther" placeholder="Type office/section name" style="display:none;margin-top:6px;">
+        </div>
+        <div class="field">
+          <label>PR No.</label>
+          <div style="display:flex;gap:6px;">
+            <input type="text" id="f_prNo" placeholder="PR-2026-0001">
+            <button type="button" class="btn btn-outline btn-sm" onclick="App.autoGeneratePRNo()">Auto</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Date *</label>
+          <input type="date" id="f_date">
+        </div>
+        <div class="field">
+          <label>Responsibility Center Code</label>
+          <input type="text" id="f_rcc" placeholder="e.g. 01-001-000">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>PR Title / Subject</label>
+        <input type="text" id="f_title" placeholder="e.g. Purchase and repair of UPS batteries">
+      </div>
+
+      <h3 class="section-label">Items Requested</h3>
+      <div class="items-block">
+      <div style="overflow-x:auto;">
+        <table class="items" id="itemsTable">
+          <thead>
+            <tr>
+              <th style="width:4%;"></th>
+              <th style="width:10%;">Stock / Property No.</th>
+              <th style="width:9%;" class="center-col">Unit</th>
+              <th>Item Description</th>
+              <th style="width:8%;" class="center-col">Quantity</th>
+              <th style="width:12%;">Unit Cost (&#8369;)</th>
+              <th style="width:13%;">Total Cost (&#8369;)</th>
+              <th style="width:3%;"></th>
+            </tr>
+          </thead>
+          <tbody id="itemsBody"></tbody>
+        </table>
+      </div>
+      <div class="items-actions">
+        <button type="button" class="btn btn-outline btn-sm" onclick="App.appendItemRow()">+ Add Item Row</button>
+        <span class="items-actions-hint"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> in any row inserts a row below it &middot; bold / italic appear as *asterisks* / _underscores_ while editing &mdash; the live preview and printout show them styled.</span>
+      </div>
+      </div>
+
+      <div class="totals-strip">
+        <span class="lbl">Total (VAT Inclusive)</span>
+        <span class="amt" id="f_totalDisplay">&#8369;0.00</span>
+      </div>
+
+      <div class="grid grid-3" style="margin-top:18px;">
+        <div class="field">
+          <label>Mode of Procurement</label>
+          <select id="f_mode">
+            <option value="">Select mode&hellip;</option>
+            <option value="Shopping (Small Value)">Shopping (Small Value)</option>
+            <option value="Small Value Procurement">Small Value Procurement</option>
+            <option value="Competitive Bidding">Competitive Bidding</option>
+            <option value="Direct Contracting">Direct Contracting</option>
+            <option value="Negotiated Procurement">Negotiated Procurement</option>
+            <option value="Repeat Order">Repeat Order</option>
+            <option value="Lease of Venue">Lease of Venue</option>
+          </select>
+          <span class="hint" id="modeHint" style="display:block;margin-top:4px;"></span>
+        </div>
+        <div class="field">
+          <label>Target Award Date</label>
+          <input type="date" id="f_awardDate">
+        </div>
+        <div class="field">
+          <label>PR Status</label>
+          <select id="f_status">
+            <option>Draft</option>
+            <option>Pending Approval</option>
+            <option>In BAC Review</option>
+            <option>PO Issued</option>
+            <option>Completed</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Purpose</label>
+        <textarea id="f_purpose" rows="2" placeholder="State the purpose of this purchase request&hellip;"></textarea>
+      </div>
+
+      <h3 class="section-label">Supporting Documents / Attachments</h3>
+      <div class="field">
+        <div class="attach-dropzone" id="attachDropzone"
+             onclick="document.getElementById('attachFileInput').click()"
+             ondragover="App.attachDragOver(event)"
+             ondragleave="App.attachDragLeave(event)"
+             ondrop="App.attachDrop(event)">
+          <span>Click to choose files, or drag &amp; drop here</span>
+          <span class="hint">Quotations, canvass sheets, specifications, photos, PDFs&hellip; (saved with this PR; not printed on the Appendix 60 form)</span>
+        </div>
+        <input type="file" id="attachFileInput" multiple style="display:none;" onchange="App.handleAttachFileInput(event)">
+        <div class="attach-list" id="attachList"></div>
+      </div>
+
+      <h3 class="section-label">Requested &amp; Approved By</h3>
+      <div class="grid grid-2">
+        <div>
+          <div class="field">
+            <label>Requested by &mdash; Name</label>
+            <select id="f_reqName" onchange="App.handleReqNameChange()"></select>
+            <input type="text" id="f_reqNameOther" placeholder="Type full name" style="display:none;margin-top:6px;">
+          </div>
+          <div class="field">
+            <label>Requested by &mdash; Designation</label>
+            <input type="text" id="f_reqDesig" placeholder="Auto-filled from name above">
+          </div>
+        </div>
+        <div>
+          <div class="field">
+            <label>Approved by &mdash; Name</label>
+            <select id="f_appName" onchange="App.handleAppNameChange()"></select>
+            <input type="text" id="f_appNameOther" placeholder="Type full name" style="display:none;margin-top:6px;">
+          </div>
+          <div class="field">
+            <label>Approved by &mdash; Designation</label>
+            <input type="text" id="f_appDesig" placeholder="Auto-filled from name above">
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="align-items:center;margin-top:8px;">
+        <div class="qr-box">
+          <div id="qrcodeCanvas"></div>
+          <div class="cap">Scan for PR No., Date &amp; Total Amount &mdash; for fast-tracking physical routing</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <button type="button" class="btn btn-primary" onclick="App.savePR()">Save Purchase Request</button>
+          <span class="drive-status drive-status-form" id="driveStatusForm"></span>
+          <button type="button" class="btn btn-maroon" onclick="App.printCurrentForm()">Print / Export as PDF</button>
+          <label class="margin-ctl">Bottom page margin
+            <input type="number" id="f_pageMarginBottom" min="0" max="50" step="1" value="6" oninput="App.handlePageMarginChange(this.value)">
+            mm
+          </label>
+          <span class="hint" style="text-align:center;">Tip: in the print dialog, set <strong>Margins: Default</strong> (so the page margins above are used) and uncheck <strong>Headers and footers</strong>.</span>
+          <button type="button" class="btn btn-outline" onclick="App.newPR()">Clear / New PR</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  </div>
+
+  <div class="split-handle no-print" id="splitHandle" role="separator" aria-orientation="vertical"
+       aria-label="Resize form and preview panes" tabindex="0"
+       title="Drag to resize &middot; double-click to reset"></div>
+
+  <div class="preview-pane no-print">
+    <div class="preview-pane-head">
+      <span class="title">Live Print Preview</span>
+      <span class="hint">Appendix 60 &middot; updates as you type</span>
+    </div>
+    <div class="preview-scroll">
+      <div id="livePreviewPaper" class="print-preview-paper live-paper"></div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- ============= ICT CATALOG VIEW (ict-catalog.js) ============= -->
+<div id="catalogView" class="view">
+  <div class="ict-pulse">
+    <div><b id="ictCount"></b><span>ICT items tracked</span></div>
+    <div><b id="ictDate"></b><span>price baseline</span></div>
+    <div class="hot"><b>RAM / SSD &uarr;</b><span>Memory shortage still pushing prices up. Add a 10&ndash;15% buffer on &uarr; items.</span></div>
+    <div><b>&#8369;50,000</b><span>unit cost line: below is MOOE, at or above is Capital Outlay</span></div>
+  </div>
+
+  <div class="ict-subtabs" role="tablist">
+    <button type="button" class="active" data-sub="catalog">Catalog</button>
+    <button type="button" data-sub="budget">Budget planner</button>
+  </div>
+
+  <div id="ictSubCatalog">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="serif">ICT Equipment Catalog</h2>
+        <span class="hint">Brand-neutral specs &middot; estimated PH retail prices, VAT-inclusive</span>
+      </div>
+      <div class="panel-body">
+        <div class="ict-toolbar">
+          <input type="search" id="ictQ" placeholder="Try: laptop, printer, UPS, 27 inch, powerbank" aria-label="Search ICT equipment">
+        </div>
+        <div class="ict-tiles" id="ictTiles"></div>
+        <div class="ict-filters">
+          <span class="lbl">Fund</span>
+          <div class="ict-seg" id="ictSegF"><button type="button" data-v="" aria-pressed="true">All</button><button type="button" data-v="mooe" aria-pressed="false">MOOE</button><button type="button" data-v="co" aria-pressed="false">Capital Outlay</button></div>
+          <span class="lbl">Level</span>
+          <div class="ict-seg" id="ictSegL"><button type="button" data-v="" aria-pressed="true">All</button><button type="button" data-v="Entry" aria-pressed="false">Basic</button><button type="button" data-v="Standard" aria-pressed="false">Standard</button><button type="button" data-v="Pro" aria-pressed="false">Advanced</button></div>
+          <label class="lbl" for="ictSort">Sort</label>
+          <select id="ictSort"><option value="cat">By category</option><option value="lo">Cheapest first</option><option value="hi">Most expensive first</option></select>
+        </div>
+        <div class="ict-legend"><span id="ictShown"></span><span><b>Basic</b> everyday tasks &middot; <b>Standard</b> most staff &middot; <b>Advanced</b> heavy or special work</span></div>
+        <details class="ict-settings">
+          <summary>When added to the PR Form: unit cost, warranty and inclusions</summary>
+          <div class="grid grid-3">
+            <div class="field">
+              <label for="ictBasis">Unit cost</label>
+              <select id="ictBasis"><option value="hi">Upper market price</option><option value="hi10">Upper + 10% buffer</option><option value="mid">Middle of the range</option></select>
+            </div>
+            <div class="field">
+              <label for="ictWar">Warranty line</label>
+              <select id="ictWar"><option value="1">1 year parts and labor</option><option value="2">2 years parts and labor</option><option value="3" selected>3 years parts and labor</option><option value="0">None</option></select>
+            </div>
+            <div class="field">
+              <label for="ictExtra">Add to every item</label>
+              <select id="ictExtra"><option value="1">Delivery, installation and testing</option><option value="2">Delivery only</option><option value="0">Nothing</option></select>
+            </div>
+          </div>
+        </details>
+        <div id="ictList"></div>
+        <p class="hint" style="margin-top:18px;">&ldquo;Add to PR Form&rdquo; puts the item (name, spec lines, warranty and inclusions) into the next empty row of the PR Form with Qty 1; edit it there. Prices are for planning and market scoping, not quotations: confirm with at least three quotations or PhilGEPS before setting the ABC, and check the UACS object code with Accounting.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="ictSubBudget" hidden>
+    <div class="ict-bgrid">
+      <div class="panel">
+        <div class="panel-head"><h2 class="serif">Your budget</h2></div>
+        <div class="panel-body">
+          <p class="hint" style="margin-top:0;">Enter one or both. MOOE covers items below &#8369;50,000 per unit; Capital Outlay covers &#8369;50,000 and up.</p>
+          <div class="field"><label for="ictBM">MOOE budget (&#8369;)</label><input id="ictBM" inputmode="numeric" value="150,000"><div class="ict-quick" data-for="ictBM"><button type="button" data-v="50000">&#8369;50k</button><button type="button" data-v="100000">&#8369;100k</button><button type="button" data-v="250000">&#8369;250k</button><button type="button" data-v="500000">&#8369;500k</button></div></div>
+          <div class="field"><label for="ictBC">Capital Outlay budget (&#8369;)</label><input id="ictBC" inputmode="numeric" value="300,000"><div class="ict-quick" data-for="ictBC"><button type="button" data-v="0">None</button><button type="button" data-v="250000">&#8369;250k</button><button type="button" data-v="500000">&#8369;500k</button><button type="button" data-v="1000000">&#8369;1M</button></div></div>
+          <div class="field"><label for="ictBBasis">Price to assume</label><select id="ictBBasis"><option value="hi">Upper market price (safest for ABC)</option><option value="mid">Middle of the range</option><option value="lo">Lowest price seen (best case)</option></select></div>
+          <div class="field"><label for="ictBCat">Show items in</label><select id="ictBCat"></select></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2 class="serif">Complete workstations</h2></div>
+        <div class="panel-body">
+          <p class="hint" style="margin-top:0;">How many full seats both budgets can equip together. Each part is charged to MOOE or CO by its own price.</p>
+          <div id="ictSeats"></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:20px;">
+      <div class="panel-head"><h2 class="serif">What each budget buys</h2></div>
+      <div class="panel-body">
+        <p class="hint" style="margin-top:0;">If you spent that fund on one item only. Green fits at the price you chose; orange fits only at the lowest price seen. Click a name for its specs.</p>
+        <div class="ict-bgrid">
+          <div><h3 class="ict-h3">MOOE <span class="hint" id="ictMLeft"></span></h3><div id="ictFitM"></div></div>
+          <div><h3 class="ict-h3">Capital Outlay <span class="hint" id="ictCLeft"></span></h3><div id="ictFitC"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="ictDlg" class="ict-dlg" aria-labelledby="ictDlgTitle"><div id="ictDlgBody"></div></dialog>
+</div>
+
+<!-- ============= DASHBOARD VIEW ============= -->
+<div id="dashboardView" class="view">
+  <div class="panel">
+    <div class="panel-head">
+      <h2 class="serif">Backup &amp; Restore</h2>
+      <span class="hint">Protects your data if the browser cache or history is cleared</span>
+    </div>
+    <div class="panel-body" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+      <button class="btn btn-primary btn-sm" onclick="App.exportBackup()">Export Backup (.json)</button>
+      <button class="btn btn-outline btn-sm" onclick="document.getElementById('importFileInput').click()">Import Backup (.json)</button>
+      <input type="file" id="importFileInput" accept="application/json,.json" style="display:none;" onchange="App.handleImportFile(event)">
+      <span class="hint">Export regularly and keep the file somewhere safe (email, Drive, USB). Importing lets you merge into or replace your current data.</span>
+    </div>
+    <div class="panel-body drive-row">
+      <div class="drive-row-text">
+        <strong>Automatic Google Drive backup</strong>
+        <span class="drive-status" id="driveStatus">Checking&hellip;</span>
+        <span class="hint">Pick a folder inside your Google Drive for desktop folder once. After every save, delete or import, the full backup is written there and Drive uploads it. Each saved PR is also saved as a PDF in its &ldquo;PR PDFs&rdquo; subfolder.</span>
+      </div>
+      <div class="drive-row-btns">
+        <button class="btn btn-primary btn-sm" id="driveChooseBtn" onclick="App.chooseDriveFolder()">Choose Drive folder&hellip;</button>
+        <button class="btn btn-outline btn-sm" id="drivePdfAllBtn" style="display:none;" onclick="App.saveAllPdfsToDrive()">Save PDFs of all PRs</button>
+        <button class="btn btn-outline btn-sm" id="driveStopBtn" style="display:none;" onclick="App.stopDriveBackup()">Turn off</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2 class="serif">PR Manager Dashboard</h2>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-outline btn-sm" onclick="App.exportDashboardCSV()">Export CSV</button>
+        <button class="btn btn-outline btn-sm" onclick="App.exportDashboardExcel()">Export Excel</button>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="filter-bar">
+        <div class="field">
+          <label>Search</label>
+          <input type="text" id="dashSearch" placeholder="PR No., title, office, purpose&hellip;" oninput="App.renderDashboard()">
+        </div>
+        <div class="field">
+          <label>Status</label>
+          <select id="dashStatusFilter" onchange="App.renderDashboard()">
+            <option value="">All statuses</option>
+            <option>Draft</option>
+            <option>Pending Approval</option>
+            <option>In BAC Review</option>
+            <option>PO Issued</option>
+            <option>Completed</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Office / Section</label>
+          <select id="dashOfficeFilter" onchange="App.renderDashboard()">
+            <option value="">All offices</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="dash">
+          <thead>
+            <tr>
+              <th>PR No.</th><th>Title</th><th>Date</th><th>Office</th><th>Total Cost</th><th>Status</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="dashBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============= REPORTS VIEW ============= -->
+<div id="reportsView" class="view">
+  <div class="stat-grid" id="statGrid"></div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2 class="serif">Spend by Office / Section</h2>
+    </div>
+    <div class="panel-body">
+      <div class="chart-wrap"><canvas id="officeChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2 class="serif">PR Count by Status</h2>
+    </div>
+    <div class="panel-body">
+      <div class="chart-wrap"><canvas id="statusChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2 class="serif">Summary Table</h2>
+      <button class="btn btn-outline btn-sm" onclick="App.exportSummaryCSV()">Export Summary CSV</button>
+    </div>
+    <div class="panel-body">
+      <div style="overflow-x:auto;">
+        <table class="dash" id="summaryTable">
+          <thead><tr><th>Office / Section</th><th>PR Count</th><th>Total Spend</th></tr></thead>
+          <tbody id="summaryBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="appfoot no-print">NRCP e-Purchase Request System &middot; data is stored locally in this browser only.</footer>
+
+<!-- Floating status toast: fixed position so save/import success or error is
+     visible no matter how far down the form the user has scrolled. -->
+<div id="toast" class="toast"></div>
+
+<!-- ============= PRINT PREVIEW MODAL ============= -->
+<div id="printPreviewOverlay" class="print-preview-overlay no-print" onclick="if(event.target===this) App.closePrintPreview()">
+  <div class="print-preview-modal">
+    <div class="print-preview-toolbar">
+      <span class="print-preview-title">Print Preview &middot; Appendix 60</span>
+      <div class="print-preview-actions">
+        <button type="button" class="btn btn-primary btn-sm" onclick="App.confirmPrintFromPreview()">Print / Save as PDF</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="App.closePrintPreview()">Close</button>
+      </div>
+    </div>
+    <div class="print-preview-scroll">
+      <div id="printPreviewBody" class="print-preview-paper"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============= HIDDEN PRINT TEMPLATE (used for the actual browser print) ============= -->
+<div id="printTemplate"></div>
+
+<script src="script.js?v=2026-12-14b"></script>
+<script src="ict-catalog.js?v=2026-12-14b"></script>
+<script>
+  // Offline support for the installed app (sw.js). Browsers only allow this
+  // on a web address, so it is skipped when the file is opened from disk.
+  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+    window.addEventListener('load', ()=> navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# backups exported from the app (they contain saved PRs)
+*.json
+
+# editor and system files
+.vscode/
+.claude/
+Thumbs.db
+desktop.ini
+*.bak
+*.tmp

@@ -1,0 +1,578 @@
+:root{
+  --ink:#1f2328;
+  --paper:#f8f6f0;
+  --paper-dark:#efeade;
+  --navy:#173453;
+  --navy-deep:#0f2439;
+  --maroon:#7a2331;
+  --maroon-deep:#5c1a25;
+  --gold:#b8901f;
+  --line:#c9c2ac;
+  --line-soft:#e3ddc9;
+  --ok:#2f6d4a;
+  --warn:#a8621a;
+  --danger:#a3283a;
+  --shadow: 0 1px 2px rgba(15,36,57,.06), 0 6px 20px rgba(15,36,57,.08);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.serif{font-family:'Source Serif 4', Georgia, serif;}
+
+/* ---------- Top bar ---------- */
+.topbar{
+  background:var(--navy-deep);
+  color:#f2ede0;
+  padding:14px 28px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  border-bottom:3px solid var(--gold);
+  position:sticky; top:0; z-index:200;
+}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand .seal{
+  width:40px;height:40px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #2a5a86, var(--navy-deep));
+  border:2px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Source Serif 4',serif;font-weight:700;font-size:14px;color:var(--gold);
+  flex-shrink:0;
+}
+.brand-text .title{font-family:'Source Serif 4',serif;font-weight:600;font-size:18px;line-height:1.15;}
+.brand-text .sub{font-size:11.5px;letter-spacing:.03em;color:#c7bfa8;}
+
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,.06);padding:4px;border-radius:8px;}
+.tab-btn{
+  appearance:none;border:0;background:transparent;color:#d8d2bf;
+  padding:8px 16px;border-radius:6px;font-size:13.5px;font-weight:600;
+  cursor:pointer;transition:background .15s, color .15s;
+}
+.tab-btn:hover{background:rgba(255,255,255,.08);}
+.tab-btn.active{background:var(--gold);color:#241a04;}
+
+.tab-group{display:flex;align-items:center;gap:1px;}
+.tab-newtab-btn{
+  appearance:none;border:0;background:transparent;color:#a89d80;
+  padding:6px 7px;border-radius:6px;font-size:13px;line-height:1;
+  cursor:pointer;transition:background .15s, color .15s;
+}
+.tab-newtab-btn:hover{background:rgba(255,255,255,.08);color:#f2ede0;}
+
+.view{display:none;max-width:1180px;margin:0 auto;padding:26px 20px 60px;}
+.view.active{display:block;}
+
+/* ---------- Buttons ---------- */
+.btn{
+  appearance:none;border:1px solid transparent;border-radius:6px;
+  font:inherit;font-weight:600;font-size:13.5px;
+  padding:9px 16px;cursor:pointer;transition:filter .12s, background .12s;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.btn:active{filter:brightness(.92);}
+.btn-primary{background:var(--navy);color:#fff;}
+.btn-primary:hover{background:var(--navy-deep);}
+.btn-maroon{background:var(--maroon);color:#fff;}
+.btn-maroon:hover{background:var(--maroon-deep);}
+.btn-outline{background:transparent;border-color:var(--line);color:var(--ink);}
+.btn-outline:hover{background:var(--paper-dark);}
+.btn-ghost{background:transparent;color:var(--navy);padding:6px 10px;}
+.btn-ghost:hover{text-decoration:underline;}
+.btn-sm{padding:5px 10px;font-size:12.5px;}
+.btn-danger-ghost{background:transparent;color:var(--danger);padding:5px 10px;font-size:12.5px;}
+.btn-danger-ghost:hover{text-decoration:underline;}
+.btn[disabled]{opacity:.5;cursor:not-allowed;}
+
+/* ---------- Cards / panels ---------- */
+.panel{
+  background:#fff;border:1px solid var(--line-soft);border-radius:10px;
+  box-shadow:var(--shadow);
+}
+.panel + .panel{margin-top:20px;}
+.panel-head{
+  padding:16px 22px;border-bottom:1px solid var(--line-soft);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+}
+.panel-head h2{margin:0;font-family:'Source Serif 4',serif;font-size:18px;font-weight:600;color:var(--navy-deep);}
+.panel-head .hint{font-size:12px;color:#786f56;}
+.panel-body{padding:22px;}
+
+label{display:block;font-size:12px;font-weight:600;color:#5b5442;letter-spacing:.01em;margin-bottom:4px;}
+input[type=text], input[type=number], input[type=date], select, textarea{
+  width:100%;border:1px solid var(--line);border-radius:6px;
+  padding:8px 10px;font:inherit;font-size:13.5px;color:var(--ink);background:#fffdf8;
+}
+input:focus, select:focus, textarea:focus{
+  outline:2px solid var(--navy);outline-offset:1px;border-color:var(--navy);
+}
+textarea{resize:vertical;min-height:38px;font-family:inherit;}
+.field{margin-bottom:14px;}
+.grid{display:grid;gap:14px;}
+.grid-2{grid-template-columns:1fr 1fr;}
+.grid-3{grid-template-columns:1fr 1fr 1fr;}
+.grid-4{grid-template-columns:1fr 1fr 1fr 1fr;}
+@media (max-width:760px){ .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;} }
+
+.section-label{
+  font-family:'Source Serif 4',serif;font-weight:600;color:var(--maroon-deep);
+  font-size:14.5px;margin:0 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line-soft);
+}
+
+/* ---------- Items table ---------- */
+table.items{width:100%;border-collapse:collapse;font-size:13px;}
+table.items th{
+  background:var(--paper-dark);color:var(--navy-deep);text-align:left;
+  font-size:11.5px;letter-spacing:.02em;padding:8px 8px;border:1px solid var(--line);
+}
+table.items th.center-col{text-align:center;}
+table.items td{padding:6px 6px;border:1px solid var(--line-soft);vertical-align:top;}
+table.items td textarea{min-height:30px;}
+
+/* Bullet / indent controls, revealed only for the row being worked on.
+   Absolutely positioned so they never add height to the other rows. */
+table.items td.desc-cell-edit{ position:relative; }
+.desc-tools{
+  position:absolute; top:3px; right:9px; z-index:2;
+  display:none; gap:2px; background:#fffdf8; padding:1px; border-radius:4px;
+}
+table.items td.desc-cell-edit:hover .desc-tools,
+table.items td.desc-cell-edit:focus-within .desc-tools{ display:flex; }
+.desc-tools button{
+  border:1px solid var(--line); background:#fffdf8; color:#5b5442;
+  border-radius:4px; cursor:pointer; font-size:11px; line-height:1; padding:3px 6px;
+}
+.desc-tools button:hover{ background:var(--paper-dark); color:var(--navy); }
+.desc-tools button b, .desc-tools button i{ font-family:Georgia,'Times New Roman',serif; font-size:12px; }
+table.items .num-cell input{text-align:right;}
+table.items .qty-cell input{text-align:center;}
+table.items .unit-cell{text-align:center;}
+table.items .unit-cell select{text-align:center;text-align-last:center;}
+table.items .unit-cell input[type=text]{text-align:center;}
+.row-total{font-weight:600;text-align:right;padding-top:9px;white-space:nowrap;}
+.rm-row{background:transparent;border:0;color:var(--danger);cursor:pointer;font-size:16px;line-height:1;padding:4px;}
+.rm-row:hover{opacity:.7;}
+.row-btns{display:flex;flex-direction:column;align-items:center;gap:2px;}
+.ins-row{background:transparent;border:0;color:var(--navy);cursor:pointer;font-size:16px;font-weight:700;line-height:1;padding:4px;opacity:.45;}
+.ins-row:hover, .ins-row:focus-visible{opacity:1;}
+/* The add-row bar sticks to the bottom of the scrolling form pane for as
+   long as the items table is on screen (its sticky range is .items-block),
+   so a row can be added without scrolling past all the existing rows. */
+.items-actions{
+  position:sticky; bottom:0; z-index:2;
+  margin-top:10px; padding:8px 0;
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  background:#fff; border-top:1px solid var(--line-soft);
+}
+.items-actions-hint{font-size:12px;color:#786f56;}
+.items-actions-hint kbd{
+  font-family:inherit; font-size:11px; padding:0 4px;
+  border:1px solid var(--line); border-radius:3px; background:var(--paper);
+}
+tr.item-row.just-added td{animation:rowFlash 1.2s ease-out;}
+@keyframes rowFlash{ from{background:#fbf1cf;} to{background:transparent;} }
+.drag-handle{cursor:grab;user-select:none;font-size:15px;color:#8a8267;text-align:center;padding-top:9px !important;}
+.drag-handle:active{cursor:grabbing;}
+tr.item-row.drag-over{box-shadow:inset 0 2px 0 var(--navy), inset 0 -2px 0 var(--navy);}
+.move-btns{display:flex;flex-direction:column;gap:1px;}
+.move-btns button{
+  background:transparent;border:0;color:#786f56;cursor:pointer;font-size:10px;line-height:1;
+  padding:1px 2px;
+}
+.move-btns button:hover{color:var(--navy);}
+.move-btns button:disabled{opacity:.25;cursor:default;}
+.handle-cell{display:flex;align-items:flex-start;gap:4px;padding-top:6px;}
+
+.totals-strip{
+  display:flex;justify-content:flex-end;align-items:center;gap:16px;
+  padding:14px 4px 4px;border-top:2px solid var(--line);margin-top:6px;
+}
+.totals-strip .amt{font-family:'Source Serif 4',serif;font-size:22px;font-weight:700;color:var(--maroon-deep);}
+.totals-strip .lbl{font-size:12.5px;color:#5b5442;text-transform:uppercase;letter-spacing:.05em;}
+
+.status-pill{
+  display:inline-block;padding:3px 10px;border-radius:100px;font-size:11.5px;font-weight:700;
+  letter-spacing:.02em;
+}
+.status-Draft{background:#e7e2d4;color:#5b5442;}
+.status-Pending-Approval{background:#fce7c9;color:#8a5a0c;}
+.status-In-BAC-Review{background:#dce6f5;color:#1e4a80;}
+.status-PO-Issued{background:#dcefe0;color:#1e6b3a;}
+.status-Completed{background:#1f7a4c;color:#fff;}
+
+/* ---------- Attachments ---------- */
+.attach-dropzone{
+  border:2px dashed var(--line);border-radius:8px;padding:18px;text-align:center;
+  cursor:pointer;background:var(--paper);display:flex;flex-direction:column;gap:4px;
+  transition:border-color .15s, background .15s;
+}
+.attach-dropzone:hover{border-color:var(--navy);}
+.attach-dropzone.drag-over{border-color:var(--navy);background:var(--paper-dark);}
+.attach-dropzone span{font-size:13px;color:#5b5442;}
+.attach-dropzone .hint{font-size:11.5px;color:#8a8267;}
+
+.attach-list{margin-top:10px;display:flex;flex-direction:column;gap:6px;}
+.attach-item{
+  display:flex;align-items:center;gap:10px;padding:8px 10px;
+  border:1px solid var(--line-soft);border-radius:6px;background:#fffdf8;font-size:13px;
+}
+.attach-item .attach-icon{font-size:16px;flex-shrink:0;}
+.attach-item .attach-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.attach-item .attach-size{font-size:11.5px;color:#8a8267;flex-shrink:0;white-space:nowrap;}
+.attach-empty{font-size:12.5px;color:#8a8267;font-style:italic;padding:4px 2px;}
+.attach-badge{
+  display:inline-flex;align-items:center;gap:3px;font-size:11px;color:#5b5442;
+  background:var(--paper-dark);border-radius:100px;padding:2px 8px;margin-left:6px;white-space:nowrap;
+}
+
+.qr-box{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:16px;border:1px dashed var(--line);border-radius:8px;background:var(--paper);
+}
+.qr-box .cap{font-size:11px;color:#786f56;text-align:center;max-width:180px;}
+
+.banner{padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:16px;display:none;}
+.banner.show{display:block;}
+.banner-ok{background:#e2f1e6;color:var(--ok);border:1px solid #b8ddc3;}
+.banner-err{background:#f7dfe1;color:var(--danger);border:1px solid #eab9be;}
+
+/* Floating toast: stays fixed to the viewport so save/import results are
+   seen even when the form is scrolled well past the top banner. */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);
+  min-width:280px;max-width:min(90vw,520px);padding:12px 22px;border-radius:8px;
+  font-size:13.5px;font-weight:600;text-align:center;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .25s ease, transform .25s ease;
+  z-index:9999;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast.toast-ok{background:#e2f1e6;color:var(--ok);border:1px solid #b8ddc3;}
+.toast.toast-err{background:#f7dfe1;color:var(--danger);border:1px solid #eab9be;}
+
+/* ---------- Print preview modal ---------- */
+.print-preview-overlay{
+  position:fixed; inset:0; background:rgba(15,36,57,.6);
+  display:none; align-items:center; justify-content:center;
+  padding:24px; z-index:10000;
+}
+.print-preview-overlay.show{ display:flex; }
+.print-preview-modal{
+  background:#fff; border-radius:10px; box-shadow:var(--shadow);
+  width:min(880px, 100%); max-height:92vh;
+  display:flex; flex-direction:column; overflow:hidden;
+}
+.print-preview-toolbar{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:12px 18px; border-bottom:1px solid var(--line-soft); background:var(--paper-dark);
+  flex-shrink:0;
+}
+.print-preview-title{ font-family:'Source Serif 4',serif; font-weight:600; color:var(--navy-deep); font-size:15px; }
+.print-preview-actions{ display:flex; gap:8px; }
+.print-preview-scroll{ overflow:auto; background:#4a4636; padding:26px; flex:1; }
+.print-preview-paper{
+  background:#fff; margin:0 auto; max-width:820px;
+  padding:8mm 10mm; box-shadow:0 6px 22px rgba(0,0,0,.4);
+  font-family:'Times New Roman', Times, serif; color:#000;
+}
+
+/* ---------- Split-screen live print preview (Form view) ---------- */
+/* Two panes side by side need far more room than the single-column
+   Dashboard / Reports views, so the Form view opts out of the shared
+   1180px cap and spreads into the available screen width instead. */
+#formView{ max-width:1880px; padding:14px 20px; }
+
+/* The preview column is sized to the paper (816px page + scroll padding +
+   scrollbar + border) and the form takes all remaining width, so no spare
+   width is left over as dark gutter beside the page. Both panes fill the
+   window height below the sticky top bar (~76px) and scroll on their own. */
+.form-split{
+  display:grid;
+  grid-template-columns: minmax(0, 1fr) 14px var(--preview-w, 868px);
+  gap:3px;
+  align-items:start;
+}
+/* Draggable divider between the panes; its width is set by --preview-w on
+   .form-split (written by initSplitHandle() and remembered in localStorage). */
+.split-handle{
+  position:sticky; top:90px;
+  height:calc(100vh - 104px);
+  cursor:col-resize; touch-action:none;
+  display:flex; align-items:center; justify-content:center;
+  border-radius:6px; outline:none;
+}
+.split-handle::before{
+  content:''; width:4px; height:48px; border-radius:2px;
+  background:var(--line); transition:background .15s, height .15s;
+}
+.split-handle:hover::before, .split-handle:focus-visible::before, .split-handle.dragging::before{
+  background:var(--navy-deep); height:96px;
+}
+body.split-dragging{ cursor:col-resize; user-select:none; }
+body.split-dragging iframe, body.split-dragging .preview-scroll{ pointer-events:none; }
+.form-pane{
+  min-width:0;
+  height:calc(100vh - 104px);
+  overflow-y:auto;
+  padding-right:6px;
+}
+.preview-pane{
+  min-width:0;
+  position:sticky; top:90px;
+  height:calc(100vh - 104px);
+  display:flex; flex-direction:column;
+  background:#fff; border:1px solid var(--line-soft); border-radius:10px;
+  box-shadow:var(--shadow); overflow:hidden;
+}
+.preview-pane-head{
+  padding:12px 16px; border-bottom:1px solid var(--line-soft);
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-shrink:0;
+}
+.preview-pane-head .title{ font-family:'Source Serif 4',serif; font-weight:600; color:var(--navy-deep); font-size:14px; }
+.preview-pane-head .hint{ font-size:11px; color:#8a8267; }
+.preview-scroll{ flex:1; overflow:auto; background:#4a4636; padding:16px; }
+.drive-row{
+  display:flex; gap:16px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+  border-top:1px solid var(--line-soft);
+}
+.drive-row-text{ display:flex; flex-direction:column; gap:3px; flex:1; min-width:260px; font-size:13px; }
+.drive-row-btns{ display:flex; gap:8px; }
+.drive-status{ font-size:12.5px; font-weight:600; color:#786f56; }
+.drive-status[data-state="on"]{ color:var(--ok); }
+.drive-status[data-state="pending"]{ color:var(--warn); }
+.drive-status-form{ text-align:center; font-weight:500; font-size:11.5px; }
+.margin-ctl{
+  display:flex; align-items:center; justify-content:center; gap:8px; margin:0;
+  font-size:12.5px; font-weight:600; color:#5b5442;
+}
+.margin-ctl input{ width:70px; padding:5px 8px; text-align:center; }
+/* Held at true letter width (8.5in @96dpi) rather than stretched to fill the
+   pane, so item descriptions wrap in the preview exactly where they wrap on
+   the printed page. Its padding is the printed page's margins: the @page
+   margin (6mm, bottom adjustable via --page-mb) plus #printTemplate's own
+   8mm/10mm padding, so the paper shows the same white border as the print. */
+.live-paper{
+  width:816px; max-width:100%; min-height:600px;
+  padding:14mm 16mm calc(var(--page-mb, 6mm) + 8mm);
+}
+
+/* A form pane wide enough to work in (~440px) plus a full-width page
+   (~816px + chrome) needs roughly 1360px. Below that, stacking the preview
+   under the form beats cramming both into half a screen each. */
+@media (max-width:1360px){
+  .form-split{ grid-template-columns:1fr; }
+  .split-handle{ display:none; }
+  .form-pane{ height:auto; overflow-y:visible; }
+  .preview-pane{ position:static; height:80vh; }
+}
+
+/* ---------- Dashboard table ---------- */
+table.dash{width:100%;border-collapse:collapse;font-size:13.5px;}
+table.dash thead th{
+  text-align:left;padding:10px 12px;border-bottom:2px solid var(--line);
+  font-size:11.5px;letter-spacing:.03em;color:#5b5442;background:var(--paper-dark);
+}
+table.dash tbody td{padding:10px 12px;border-bottom:1px solid var(--line-soft);}
+.empty-row td{text-align:center;color:#8a8267;padding:30px;font-style:italic;}
+
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:16px;}
+.filter-bar .field{margin-bottom:0;min-width:150px;flex:1;}
+
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+@media (max-width:900px){.stat-grid{grid-template-columns:repeat(2,1fr);}}
+.stat-card{
+  background:#fff;border:1px solid var(--line-soft);border-radius:10px;padding:16px 18px;
+  box-shadow:var(--shadow);
+}
+.stat-card .stat-lbl{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:#8a8267;margin-bottom:6px;}
+.stat-card .stat-val{font-family:'Source Serif 4',serif;font-size:24px;font-weight:700;color:var(--navy-deep);}
+.stat-card.accent .stat-val{color:var(--maroon-deep);}
+
+.chart-wrap{position:relative;height:280px;}
+
+footer.appfoot{text-align:center;font-size:11.5px;color:#8a8267;padding:24px 0 40px;}
+
+/* ================= PRINT ================= */
+#printTemplate{display:none;}
+/* Off-screen copy of the Appendix 60 page that renderPdfBlob() turns into
+   a PDF: the printable width of a Letter page (8.5in less 16mm each side). */
+.pdf-render{
+  position:absolute; left:-10000px; top:0; width:695px;
+  background:#fff; color:#000; font-family:'Times New Roman', Times, serif;
+}
+@media print{
+  body > *:not(#printTemplate){ display:none !important; }
+  #printTemplate{
+    display:block !important;
+    width:100%;
+    font-family:'Times New Roman', Times, serif;color:#000;
+    padding:8mm 10mm;
+  }
+  @page{ size:letter; margin:6mm; }
+}
+
+/* Exact Appendix 60 reproduction, modeled on the official NRCP template */
+.pt-appendix{ text-align:right; font-style:italic; font-size:11.5pt; margin:0 0 4px; }
+.pt-title{ text-align:center; font-weight:700; font-size:14pt; letter-spacing:.01em; margin:0 0 10px; }
+.pt-entity-row{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; font-size:10.5pt; margin-bottom:6px; }
+.pt-entity-row .lbl{ white-space:nowrap; }
+.pt-entity-row .val-strong{ font-weight:700; text-decoration:underline; margin-left:4px; font-size:9.3pt; white-space:nowrap; }
+.pt-entity-row > div:first-child{ flex:1 1 auto; min-width:0; white-space:nowrap; overflow:hidden; }
+.pt-entity-row > div:last-child{ flex:0 0 auto; white-space:nowrap; }
+.pt-blank{ display:inline-block; border-bottom:1px solid #000; min-width:70px; padding:0 2px; }
+
+table.pt-grid{ width:100%; border-collapse:collapse; font-size:9.1pt; table-layout:fixed; }
+table.pt-grid thead{ display:table-header-group; }
+table.pt-headinfo{ width:100%; border-collapse:collapse; font-size:9.1pt; table-layout:fixed; }
+table.pt-headinfo td{ border:1px solid #000; padding:3px 3px; vertical-align:top; }
+table.pt-headinfo td.middle{ vertical-align:middle; }
+table.pt-headinfo td.bold{ font-weight:700; }
+table.pt-headinfo td .stack-line{ display:block; white-space:nowrap; }
+table.pt-grid td{ border:1px solid #000; padding:3px 3px; vertical-align:top; word-break:normal; }
+table.pt-grid tr{ page-break-inside:avoid; break-inside:avoid; }
+table.pt-grid td.right{ font-variant-numeric:tabular-nums; white-space:nowrap; padding-right:4px; text-align:right; }
+table.pt-grid td.center{ text-align:center; }
+table.pt-grid td.center-num{ font-variant-numeric:tabular-nums; white-space:nowrap; text-align:center; }
+table.pt-grid td.middle{ vertical-align:middle; }
+table.pt-grid .bold{ font-weight:700; }
+table.pt-grid td.head-cell{ font-weight:700; text-align:center; font-size:8.6pt; line-height:1.15; padding:4px 3px; }
+/* pre-wrap so leading indent spaces survive: HTML would otherwise collapse
+   them and every bulleted sub-item would print flush against the margin. */
+table.pt-grid td.desc-cell{ overflow-wrap:break-word; white-space:pre-wrap; }
+table.pt-grid tbody td{ height: 24px; }
+table.pt-grid td .stack-line{ display:block; white-space:nowrap; }
+table.pt-grid td.pt-continued{ font-style:italic; font-size:9pt; padding:5px 6px; }
+
+/* Signature block: open / borderless, sits below the ruled grid */
+table.pt-sig{ width:100%; border-collapse:collapse; font-size:9.6pt; table-layout:fixed; margin-top:0; border:1px solid #000; border-top:none; }
+table.pt-sig td{ border:none; padding:4px 5px; vertical-align:bottom; }
+table.pt-sig td.center{ text-align:center; }
+table.pt-sig .sig-label{ text-align:left; padding-left:6px; white-space:nowrap; }
+table.pt-sig .sig-line{ height:26px; }
+table.pt-sig .role-name{ font-weight:700; }
+table.pt-sig .role-caps{ font-weight:700; text-transform:uppercase; }
+table.pt-sig .sig-heading{ text-decoration:underline; padding-bottom:8px; }
+/* Signature line drawn above the printed name, sized to the name text
+   itself (plus a little overhang) rather than the full cell width, so the
+   Requested-by and Approved-by blocks read as separate, evenly-spaced
+   fields rather than one continuous bar. Capitalization is handled in JS
+   (formatPrintedName) rather than here with text-transform, so a
+   credential after a comma (Ph.D., DPA, ...) keeps its own casing
+   instead of being forced upper-case along with the name. */
+table.pt-sig .name-overline{
+  display:inline-block; border-top:1px solid #000;
+  padding:1px 14px 0; min-width:150px;
+}
+/* Printed name and Designation both stay on one line rather than wrapping,
+   and the rows are pulled closer together (and closer to the blank
+   signature line above) instead of the default row spacing. */
+table.pt-sig .sig-nowrap{ white-space:nowrap; }
+table.pt-sig tr.sig-printed-row td{ padding-top:0; padding-bottom:1px; }
+table.pt-sig tr.sig-desig-row td{ padding-top:0; }
+
+/* ---------- ICT Catalog tab (ict-catalog.js) ---------- */
+#catalogView [hidden]{display:none;}
+#catalogView .hint{font-size:12.5px;color:#786f56;}
+.ict-pulse{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px;}
+@media (max-width:900px){.ict-pulse{grid-template-columns:repeat(2,1fr);}}
+.ict-pulse div{background:#fff;border:1px solid var(--line-soft);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow);}
+.ict-pulse b{display:block;font-family:'Source Serif 4',serif;font-size:22px;color:var(--navy-deep);}
+.ict-pulse span{font-size:12.5px;color:#5f5843;}
+.ict-pulse .hot{background:var(--navy-deep);border-color:var(--navy-deep);}
+.ict-pulse .hot b{color:var(--gold);}.ict-pulse .hot span{color:#e6e0cf;}
+.ict-subtabs{display:flex;gap:4px;margin-bottom:16px;border-bottom:1px solid var(--line);}
+.ict-subtabs button{border:0;background:none;padding:10px 16px;font:600 14px Inter,sans-serif;color:#5f5843;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;}
+.ict-subtabs button.active{color:var(--navy-deep);border-color:var(--gold);}
+
+.ict-toolbar{margin-bottom:14px;}
+.ict-toolbar input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px;background:#fff;}
+.ict-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:10px;margin-bottom:14px;}
+.ict-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border:1px solid var(--line-soft);background:#fff;border-radius:10px;padding:12px;min-height:108px;cursor:pointer;color:var(--ink);font:inherit;}
+.ict-tile:hover{border-color:var(--gold);}
+.ict-tile svg{width:30px;height:30px;stroke:var(--navy);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.ict-tile b{font-family:'Source Serif 4',serif;font-size:15px;line-height:1.15;color:var(--navy-deep);}
+.ict-tile span{font-size:11.5px;color:#786f56;}
+.ict-tile[aria-pressed=true]{background:var(--navy-deep);border-color:var(--navy-deep);}
+.ict-tile[aria-pressed=true] b{color:#fff;}
+.ict-tile[aria-pressed=true] span{color:#d9d2bd;}
+.ict-tile[aria-pressed=true] svg{stroke:var(--gold);}
+.ict-filters{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:6px;}
+.ict-filters .lbl{font-size:12.5px;font-weight:600;color:#5f5843;}
+.ict-filters select{width:auto;padding:7px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:13.5px;background:#fff;}
+.ict-seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;}
+.ict-seg button{border:0;background:none;padding:7px 12px;font:500 13px Inter,sans-serif;cursor:pointer;color:var(--ink);}
+.ict-seg button + button{border-left:1px solid var(--line-soft);}
+.ict-seg button[aria-pressed=true]{background:var(--navy);color:#fff;}
+.ict-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:#786f56;margin:8px 0 10px;}
+.ict-settings{border:1px solid var(--line-soft);border-radius:8px;padding:8px 12px;margin-bottom:6px;background:var(--paper);}
+.ict-settings summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--navy);}
+.ict-settings .grid{margin-top:10px;}
+.ict-grp{margin-top:20px;}
+.ict-grp > h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-family:'Source Serif 4',serif;font-size:19px;color:var(--navy-deep);}
+.ict-grp > h3 svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.ict-grp > h3 small{font:500 13px Inter,sans-serif;color:#786f56;}
+.ict-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;}
+.ict-card{background:#fff;border:1px solid var(--line-soft);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;}
+.ict-card:hover{border-color:var(--line);box-shadow:var(--shadow);}
+.ict-open{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;}
+.ict-open:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px;}
+.ict-open h3{margin:0;font-family:'Source Serif 4',serif;font-size:17px;font-weight:600;color:var(--navy-deep);line-height:1.2;}
+.ict-use{font-size:13px;color:#5f5843;}
+.ict-meta{display:flex;flex-wrap:wrap;gap:5px;font-size:11.5px;}
+.ict-tag{border-radius:99px;padding:2px 8px;background:#eef2f6;color:var(--navy);}
+.ict-tag.lv{font-weight:600;}
+.ict-tag.mooe{background:#e2f1e6;color:var(--ok);}
+.ict-tag.co{background:#f8ead9;color:var(--warn);}
+.ict-tag.up{background:var(--gold);color:#241a04;}
+.ict-price{font-family:'Source Serif 4',serif;font-size:19px;font-weight:700;color:var(--maroon-deep);}
+.ict-price small{font:500 12px Inter,sans-serif;color:#786f56;}
+.ict-facts{display:flex;flex-wrap:wrap;gap:5px;}
+.ict-facts span{font-size:11.5px;border:1px solid var(--line-soft);border-radius:6px;padding:1px 6px;color:#3d3a30;}
+.ict-btns{display:flex;gap:8px;margin-top:auto;padding-top:4px;}
+.ict-btns .btn{flex:1;}
+.ict-empty{padding:30px;text-align:center;color:#786f56;border:1px dashed var(--line);border-radius:10px;}
+
+.ict-dlg{border:0;padding:0;border-radius:12px;width:min(720px,calc(100vw - 20px));max-height:calc(100vh - 30px);background:#fff;color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35);}
+.ict-dlg::backdrop{background:rgba(15,36,57,.65);}
+.ict-dh{position:sticky;top:0;z-index:1;background:var(--navy-deep);color:#f2ede0;padding:16px 18px 14px;border-bottom:3px solid var(--gold);}
+.ict-dh h2{margin:6px 0 4px;font-size:24px;padding-right:44px;color:#fff;}
+.ict-dh .ict-price{color:var(--gold);}
+.ict-dh .ict-price small{color:#d9d2bd;}
+.ict-x{position:absolute;right:10px;top:10px;border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:50%;width:38px;height:38px;font-size:22px;cursor:pointer;}
+.ict-x:hover{background:rgba(255,255,255,.22);}
+.ict-db{padding:16px 18px 20px;display:grid;gap:16px;font-size:14px;}
+.ict-db h3{margin:0 0 6px;font-family:'Source Serif 4',serif;font-size:16px;color:var(--navy-deep);}
+.ict-db ul{margin:0;padding-left:18px;}
+.ict-db li{margin:3px 0;}
+.ict-fundbox{border-radius:8px;padding:10px 12px;background:var(--paper-dark);}
+.ict-terms{display:grid;gap:6px;}
+.ict-terms div{background:var(--paper);border:1px solid var(--line-soft);border-radius:8px;padding:8px 10px;}
+.ict-sup{display:flex;flex-wrap:wrap;gap:6px;}
+.ict-sup a{border:1px solid var(--line);border-radius:99px;padding:5px 11px;color:var(--navy);text-decoration:none;font-size:13px;}
+.ict-sup a:hover{border-color:var(--gold);}
+.ict-dact{position:sticky;bottom:0;display:flex;gap:8px;background:#fff;padding:12px 18px;border-top:1px solid var(--line-soft);}
+.ict-dact .btn{flex:1;}
+
+.ict-bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;}
+.ict-bgrid .panel + .panel{margin-top:0;}
+.ict-h3{margin:0 0 4px;font-family:'Source Serif 4',serif;font-size:16px;color:var(--navy-deep);}
+.ict-quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.ict-quick button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 11px;font:500 12.5px Inter,sans-serif;cursor:pointer;color:var(--ink);}
+.ict-quick button:hover{border-color:var(--gold);}
+.ict-seat,.ict-fit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:10px 0;border-top:1px solid var(--line-soft);font-size:14px;}
+.ict-seat b{font-family:'Source Serif 4',serif;font-size:16px;color:var(--navy-deep);}
+.ict-seat .n{font-family:'Source Serif 4',serif;font-size:26px;font-weight:700;text-align:right;color:var(--maroon);grid-row:span 2;}
+.ict-seat .d{font-size:12.5px;color:#786f56;}
+.ict-fit .s{grid-column:1/-1;font-size:12.5px;color:#786f56;}
+.ict-fit button{all:unset;cursor:pointer;font-weight:500;color:var(--navy);}
+.ict-fit button:hover{text-decoration:underline;}
+.ict-fit .q{font-weight:700;text-align:right;}
+.ict-fit .q.ok{color:var(--ok);}.ict-fit .q.tight{color:var(--warn);}
+.ict-fitbar{grid-column:1/-1;height:6px;border-radius:6px;background:var(--line-soft);overflow:hidden;}
+.ict-fitbar i{display:block;height:100%;background:var(--navy);}
+.ict-btns .btn,.ict-dact .btn{text-align:center;justify-content:center;}

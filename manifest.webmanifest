@@ -1,0 +1,21 @@
+{
+  "name": "NRCP e-Purchase Request System",
+  "short_name": "NRCP PR",
+  "description": "Prepare, print, track and back up Appendix 60 Purchase Requests, with an ICT equipment catalog and budget planner.",
+  "id": "./NRCP_PR_System.html",
+  "start_url": "./NRCP_PR_System.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f6f0",
+  "theme_color": "#0f2439",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "PR Dashboard", "url": "./NRCP_PR_System.html#dashboardView", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "ICT Catalog", "url": "./NRCP_PR_System.html#catalogView", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Reports & Analytics", "url": "./NRCP_PR_System.html#reportsView", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
